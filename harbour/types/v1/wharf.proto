@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package harbour.types.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
+
+message WharfCreate {
+  string name = 1 [(buf.validate.field).string.min_len = 1];
+  string identification = 2 [(buf.validate.field).string.min_len = 2];
+  optional bytes area = 3;
+  int64 terminal_id = 4 [(buf.validate.field).int64.gt = 0];
+}
+
+message Wharf {
+  int64 id = 1 [(buf.validate.field).int64.gt = 0];
+  string name = 2 [(buf.validate.field).string.min_len = 1];
+  string identification = 3 [(buf.validate.field).string.min_len = 2];
+  optional bytes area = 4;
+  int64 terminal_id = 5 [(buf.validate.field).int64.gt = 0];
+  google.protobuf.Timestamp created_at = 6;
+  optional google.protobuf.Timestamp deleted_at = 7;
+}

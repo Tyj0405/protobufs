@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package harbour.types.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
+
+enum TerminalType {
+  TERMINAL_TYPE_UNSPECIFIED = 0;
+  TERMINAL_TYPE_CARGO = 1;
+  TERMINAL_TYPE_PASSENGER = 2;
+}
+
+message TerminalCreate {
+  string name = 1 [(buf.validate.field).string.min_len = 1];
+  TerminalType type = 2 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  optional bytes area = 3;
+  int64 port_id = 4;
+}
+
+message Terminal {
+  int64 id = 1 [(buf.validate.field).int64.gt = 0];
+  string name = 2 [(buf.validate.field).string.min_len = 1];
+  TerminalType type = 3 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  optional bytes area = 4;
+  int64 port_id = 5;
+  google.protobuf.Timestamp created_at = 6;
+  optional google.protobuf.Timestamp deleted_at = 7;
+}
