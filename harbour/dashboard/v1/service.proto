@@ -78,15 +78,11 @@ message ListDashboardsRequest {
   optional string query = 1 [(buf.validate.field).string.max_len = 200];
   repeated int64 port_id = 2 [(buf.validate.field).repeated = {
     unique: true
-    items: {
-      int64: {gt: 0}
-    }
+    items: {int64: {gt: 0}}
   }];
   repeated int64 created_by_user_id = 3 [(buf.validate.field).repeated = {
     unique: true
-    items: {
-      int64: {gt: 0}
-    }
+    items: {int64: {gt: 0}}
   }];
   optional bool is_my_preference = 4;
   optional bool is_port_default = 5;
