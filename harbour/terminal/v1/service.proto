@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package harbour.terminal.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/field_mask.proto";
+import "harbour/types/v1/pagination.proto";
+import "harbour/types/v1/terminal.proto";
+
+service TerminalService {
+  rpc GetTerminal(GetTerminalRequest) returns (GetTerminalResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc CreateTerminal(CreateTerminalRequest) returns (CreateTerminalResponse) {}
+  rpc UpdateTerminal(UpdateTerminalRequest) returns (UpdateTerminalResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc DeleteTerminal(DeleteTerminalRequest) returns (DeleteTerminalResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+}
+
+message GetTerminalRequest {
+  int64 id = 1 [(buf.validate.field).int64.gt = 0];
+}
+
+message GetTerminalResponse {
+  harbour.types.v1.Terminal info = 1;
+}
+
+message CreateTerminalRequest {
+  harbour.types.v1.TerminalCreate info = 1 [(buf.validate.field).required = true];
+}
+
+message CreateTerminalResponse {
+  int64 created_id = 1;
+}
+
+message UpdateTerminalRequest {
+  harbour.types.v1.Terminal info = 1 [(buf.validate.field).required = true];
+  google.protobuf.FieldMask update_mask = 2 [(buf.validate.field).cel = {
+    id: "valid_field_mask"
+    message: "a field mask path must be one of "
+    expression: "this.paths.all(path, path in [])"
+  }];
+}
+
+message UpdateTerminalResponse {}
+
+message DeleteTerminalRequest {
+  int64 id = 1 [(buf.validate.field).int64.gt = 0];
+}
+
+message DeleteTerminalResponse {}

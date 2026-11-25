@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package harbour.channel.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/field_mask.proto";
+import "harbour/types/v1/channel.proto";
+import "harbour/types/v1/pagination.proto";
+
+service ChannelService {
+  rpc GetChannel(GetChannelRequest) returns (GetChannelResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc CreateChannel(CreateChannelRequest) returns (CreateChannelResponse) {}
+  rpc UpdateChannel(UpdateChannelRequest) returns (UpdateChannelResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc DeleteChannel(DeleteChannelRequest) returns (DeleteChannelResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+}
+
+message GetChannelRequest {
+  int64 id = 1 [(buf.validate.field).int64.gt = 0];
+}
+
+message GetChannelResponse {
+  harbour.types.v1.Channel info = 1;
+}
+
+message CreateChannelRequest {
+  harbour.types.v1.ChannelCreate info = 1 [(buf.validate.field).required = true];
+}
+
+message CreateChannelResponse {
+  int64 created_id = 1;
+}
+
+message UpdateChannelRequest {
+  harbour.types.v1.Channel info = 1 [(buf.validate.field).required = true];
+  google.protobuf.FieldMask update_mask = 2 [(buf.validate.field).cel = {
+    id: "valid_field_mask"
+    message: "a field mask path must be one of "
+    expression: "this.paths.all(path, path in [])"
+  }];
+}
+
+message UpdateChannelResponse {}
+
+message DeleteChannelRequest {
+  int64 id = 1 [(buf.validate.field).int64.gt = 0];
+}
+
+message DeleteChannelResponse {}

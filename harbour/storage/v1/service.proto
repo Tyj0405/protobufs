@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package harbour.storage.v1;
+
+import "buf/validate/validate.proto";
+import "harbour/types/v1/container_yard.proto";
+import "harbour/types/v1/liquid_tank.proto";
+import "harbour/types/v1/pagination.proto";
+import "harbour/types/v1/warehouse.proto";
+
+service StorageService {
+  rpc ListStorages(ListStoragesRequest) returns (ListStoragesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+message ListStoragesRequest {
+  optional string query = 1 [(buf.validate.field).string.min_len = 1];
+  harbour.types.v1.PaginationRequest pagination = 2 [(buf.validate.field).required = true];
+}
+
+message ListStoragesResponse {
+  repeated Storage results = 1;
+  harbour.types.v1.PaginationResponse pagination = 2;
+}
+
+message Storage {
+  oneof variant {
+    harbour.types.v1.Warehouse warehouse = 1;
+    harbour.types.v1.ContainerYard container_yard = 2;
+    harbour.types.v1.LiquidTank liquid_tank = 3;
+  }
+}
