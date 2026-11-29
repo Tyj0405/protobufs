@@ -25,3 +25,5 @@ message Anchorage {
   google.protobuf.Timestamp created_at = 8;
   optional google.protobuf.Timestamp deleted = 9;
 }
+
+message AnchorageReadMask {}

@@ -23,3 +23,5 @@ message Berth {
   google.protobuf.Timestamp created_at = 7;
   optional google.protobuf.Timestamp deleted_at = 8;
 }
+
+message BerthReadMask {}

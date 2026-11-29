@@ -21,3 +21,5 @@ message LiquidTank {
   google.protobuf.Timestamp created_at = 6;
   optional google.protobuf.Timestamp deleted_at = 7;
 }
+
+message LiquidTankReadMask {}

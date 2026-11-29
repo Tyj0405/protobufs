@@ -30,3 +30,10 @@ message Wharf {
   repeated ContainerYard container_yards = 10;
   repeated LiquidTank liquid_tanks = 11;
 }
+
+message WharfReadMask {
+  optional BerthReadMask berths = 1;
+  optional WarehouseReadMask warehouses = 2;
+  optional ContainerYardReadMask container_yards = 3;
+  optional LiquidTankReadMask liquid_tanks = 4;
+}

@@ -26,3 +26,9 @@ message Port {
   repeated Channel channels = 8;
   repeated Terminal terminals = 9;
 }
+
+message PortReadMask {
+  optional AnchorageReadMask anchorages = 1;
+  optional ChannelReadMask channels = 2;
+  optional TerminalReadMask terminals = 3;
+}

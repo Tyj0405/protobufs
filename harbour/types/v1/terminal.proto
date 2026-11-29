@@ -36,3 +36,7 @@ message Terminal {
 
   repeated Wharf wharfs = 8;
 }
+
+message TerminalReadMask {
+  optional WharfReadMask wharf = 1;
+}
