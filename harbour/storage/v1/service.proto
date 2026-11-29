@@ -16,7 +16,11 @@ service StorageService {
 
 message ListStoragesRequest {
   optional string query = 1 [(buf.validate.field).string.min_len = 1];
-  harbour.types.v1.PaginationRequest pagination = 2 [(buf.validate.field).required = true];
+  repeated StorageType type = 2 [(buf.validate.field).repeated.items.enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  harbour.types.v1.PaginationRequest pagination = 3 [(buf.validate.field).required = true];
 }
 
 message ListStoragesResponse {
@@ -30,4 +34,11 @@ message Storage {
     harbour.types.v1.ContainerYard container_yard = 2;
     harbour.types.v1.LiquidTank liquid_tank = 3;
   }
+}
+
+enum StorageType {
+  STORAGE_TYPE_UNSPECIFIED = 0;
+  STORAGE_TYPE_WAREHOUSE = 1;
+  STORAGE_TYPE_CONTAINER_YARD = 2;
+  STORAGE_TYPE_LIQUID_TANK = 3;
 }
