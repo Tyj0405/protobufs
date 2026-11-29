@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package harbour.types.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
+
+message ChannelCreate {
+  string name = 1 [(buf.validate.field).string.min_len = 1];
+  string identification = 2 [(buf.validate.field).string.min_len = 1];
+  optional bytes area = 3;
+  optional int32 maximum_length_m = 4 [(buf.validate.field).int32.gt = 1];
+  optional int32 maximum_draft_depth_m = 5 [(buf.validate.field).int32.gt = 1];
+  int64 port_id = 6 [(buf.validate.field).int64.gt = 0];
+}
+
+message Channel {
+  int64 id = 1 [(buf.validate.field).int64.gt = 0];
+  string name = 2 [(buf.validate.field).string.min_len = 1];
+  string identification = 3 [(buf.validate.field).string.min_len = 1];
+  optional bytes area = 4;
+  optional int32 maximum_length_m = 5 [(buf.validate.field).int32.gt = 1];
+  optional int32 maximum_draft_depth_m = 6 [(buf.validate.field).int32.gt = 1];
+  int64 port_id = 7 [(buf.validate.field).int64.gt = 0];
+  google.protobuf.Timestamp created_at = 8;
+  optional google.protobuf.Timestamp deleted_at = 9;
+}
+
+message ChannelReadMask {}

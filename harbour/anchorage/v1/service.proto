@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package harbour.anchorage.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/field_mask.proto";
+import "harbour/types/v1/anchorage.proto";
+
+service AnchorageService {
+  rpc GetAnchorage(GetAnchorageRequest) returns (GetAnchorageResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc CreateAnchorage(CreateAnchorageRequest) returns (CreateAnchorageResponse) {}
+  rpc UpdateAnchorage(UpdateAnchorageRequest) returns (UpdateAnchorageResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc DeleteAnchorage(DeleteAnchorageRequest) returns (DeleteAnchorageResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+}
+
+message GetAnchorageRequest {
+  int64 id = 1 [(buf.validate.field).int64.gt = 0];
+}
+
+message GetAnchorageResponse {
+  harbour.types.v1.Anchorage info = 1;
+}
+
+message CreateAnchorageRequest {
+  harbour.types.v1.AnchorageCreate info = 1 [(buf.validate.field).required = true];
+}
+
+message CreateAnchorageResponse {
+  int64 created_id = 1;
+}
+
+message UpdateAnchorageRequest {
+  harbour.types.v1.Anchorage info = 1 [(buf.validate.field).required = true];
+  google.protobuf.FieldMask update_mask = 2 [(buf.validate.field).cel = {
+    id: "valid_field_mask"
+    message: "a field mask path must be one of name, identification. area, maximum_length_m, maximum_draft_depth_m"
+    expression: "this.paths.all(path, path in ['name', 'identification', 'area', 'maximum_length_m', 'maximum_draft_depth_m'])"
+  }];
+}
+
+message UpdateAnchorageResponse {}
+
+message DeleteAnchorageRequest {
+  int64 id = 1 [(buf.validate.field).int64.gt = 0];
+}
+
+message DeleteAnchorageResponse {}
