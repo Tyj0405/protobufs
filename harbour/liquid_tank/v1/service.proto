@@ -5,7 +5,6 @@ package harbour.liquid_tank.v1;
 import "buf/validate/validate.proto";
 import "google/protobuf/field_mask.proto";
 import "harbour/types/v1/liquid_tank.proto";
-import "harbour/types/v1/pagination.proto";
 
 service LiquidTankService {
   rpc GetLiquidTank(GetLiquidTankRequest) returns (GetLiquidTankResponse) {

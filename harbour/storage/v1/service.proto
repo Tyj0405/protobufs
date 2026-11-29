@@ -6,7 +6,6 @@ import "buf/validate/validate.proto";
 import "google/protobuf/field_mask.proto";
 import "google/protobuf/timestamp.proto";
 import "harbour/types/v1/pagination.proto";
-import "harbour/types/v1/sort.proto";
 import "harbour/types/v1/wharf.proto";
 
 service StorageService {

@@ -4,7 +4,6 @@ package harbour.terminal.v1;
 
 import "buf/validate/validate.proto";
 import "google/protobuf/field_mask.proto";
-import "harbour/types/v1/pagination.proto";
 import "harbour/types/v1/terminal.proto";
 
 service TerminalService {

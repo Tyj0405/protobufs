@@ -6,7 +6,6 @@ import "buf/validate/validate.proto";
 import "google/protobuf/field_mask.proto";
 import "harbour/types/v1/pagination.proto";
 import "harbour/types/v1/port.proto";
-import "harbour/types/v1/wharf.proto";
 
 service PortService {
   rpc ListPorts(ListPortsRequest) returns (ListPortsResponse) {
