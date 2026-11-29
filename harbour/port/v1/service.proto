@@ -6,8 +6,12 @@ import "buf/validate/validate.proto";
 import "google/protobuf/field_mask.proto";
 import "harbour/types/v1/pagination.proto";
 import "harbour/types/v1/port.proto";
+import "harbour/types/v1/wharf.proto";
 
 service PortService {
+  rpc ListPorts(ListPortsRequest) returns (ListPortsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
   rpc GetPort(GetPortRequest) returns (GetPortResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
@@ -18,6 +22,25 @@ service PortService {
   rpc DeletePort(DeletePortRequest) returns (DeletePortResponse) {
     option idempotency_level = IDEMPOTENT;
   }
+}
+
+message ListPortFilter {
+  optional string query = 1 [(buf.validate.field).string.min_len = 1];
+}
+
+message ListPortsRequest {
+  ListPortFilter filter = 1 [(buf.validate.field).required = true];
+  harbour.types.v1.PaginationRequest pagination = 3 [(buf.validate.field).required = true];
+  google.protobuf.FieldMask read_mask = 4 [(buf.validate.field).cel = {
+    id: "valid_field_mask"
+    message: "a field mask path must be one of wharf"
+    expression: "this.paths.all(path, path in ['wharf'])"
+  }];
+}
+
+message ListPortsResponse {
+  repeated harbour.types.v1.Port results = 1;
+  harbour.types.v1.PaginationResponse pagination = 2;
 }
 
 message GetPortRequest {

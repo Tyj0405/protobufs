@@ -4,6 +4,9 @@ package harbour.types.v1;
 
 import "buf/validate/validate.proto";
 import "google/protobuf/timestamp.proto";
+import "harbour/types/v1/anchorage.proto";
+import "harbour/types/v1/channel.proto";
+import "harbour/types/v1/terminal.proto";
 
 message PortCreate {
   string name = 1 [(buf.validate.field).string.min_len = 1];
@@ -18,4 +21,8 @@ message Port {
   optional bytes area = 4;
   google.protobuf.Timestamp created_at = 5;
   optional google.protobuf.Timestamp deleted_at = 6;
+
+  repeated Anchorage anchorages = 7;
+  repeated Channel channels = 8;
+  repeated Terminal terminals = 9;
 }

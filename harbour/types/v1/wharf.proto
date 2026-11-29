@@ -4,6 +4,10 @@ package harbour.types.v1;
 
 import "buf/validate/validate.proto";
 import "google/protobuf/timestamp.proto";
+import "harbour/types/v1/berth.proto";
+import "harbour/types/v1/warehouse.proto";
+import "harbour/types/v1/container_yard.proto";
+import "harbour/types/v1/liquid_tank.proto";
 
 message WharfCreate {
   string name = 1 [(buf.validate.field).string.min_len = 1];
@@ -20,4 +24,9 @@ message Wharf {
   int64 terminal_id = 5 [(buf.validate.field).int64.gt = 0];
   google.protobuf.Timestamp created_at = 6;
   optional google.protobuf.Timestamp deleted_at = 7;
+
+  repeated Berth berths = 8;
+  repeated Warehouse warehouses = 9;
+  repeated ContainerYard container_yards = 10;
+  repeated LiquidTank liquid_tanks = 11;
 }
