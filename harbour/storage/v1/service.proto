@@ -3,10 +3,11 @@ syntax = "proto3";
 package harbour.storage.v1;
 
 import "buf/validate/validate.proto";
-import "harbour/types/v1/container_yard.proto";
-import "harbour/types/v1/liquid_tank.proto";
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/timestamp.proto";
 import "harbour/types/v1/pagination.proto";
-import "harbour/types/v1/warehouse.proto";
+import "harbour/types/v1/sort.proto";
+import "harbour/types/v1/wharf.proto";
 
 service StorageService {
   rpc ListStorages(ListStoragesRequest) returns (ListStoragesResponse) {
@@ -14,13 +15,22 @@ service StorageService {
   }
 }
 
-message ListStoragesRequest {
+message ListStorageFilter {
   optional string query = 1 [(buf.validate.field).string.min_len = 1];
   repeated StorageType type = 2 [(buf.validate.field).repeated.items.enum = {
     defined_only: true
     not_in: [0]
   }];
+}
+
+message ListStoragesRequest {
+  ListStorageFilter filter = 1 [(buf.validate.field).required = true];
   harbour.types.v1.PaginationRequest pagination = 3 [(buf.validate.field).required = true];
+  google.protobuf.FieldMask read_mask = 4 [(buf.validate.field).cel = {
+    id: "valid_field_mask"
+    message: "a field mask path must be one of wharf"
+    expression: "this.paths.all(path, path in ['wharf'])"
+  }];
 }
 
 message ListStoragesResponse {
@@ -29,11 +39,14 @@ message ListStoragesResponse {
 }
 
 message Storage {
-  oneof variant {
-    harbour.types.v1.Warehouse warehouse = 1;
-    harbour.types.v1.ContainerYard container_yard = 2;
-    harbour.types.v1.LiquidTank liquid_tank = 3;
-  }
+  int64 id = 1;
+  StorageType type = 2;
+  string name = 3;
+  bytes area = 4;
+  int64 usage = 5;
+  optional harbour.types.v1.Wharf wharf = 6;
+  google.protobuf.Timestamp created_at = 7;
+  optional google.protobuf.Timestamp deleted_at = 8;
 }
 
 enum StorageType {
