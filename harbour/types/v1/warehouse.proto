@@ -4,6 +4,7 @@ package harbour.types.v1;
 
 import "buf/validate/validate.proto";
 import "google/protobuf/timestamp.proto";
+import "harbour/types/v1/cargo.proto";
 
 message WarehouseCreate {
   string name = 1 [(buf.validate.field).string.min_len = 0];
@@ -18,6 +19,10 @@ message Warehouse {
   int64 wharf_id = 4 [(buf.validate.field).int64.gt = 0];
   google.protobuf.Timestamp created_at = 5;
   optional google.protobuf.Timestamp deleted_at = 6;
+
+  repeated Cargo cargos = 7;
 }
 
-message WarehouseReadMask {}
+message WarehouseReadMask {
+  optional CargoReadMask cargos = 1;
+}

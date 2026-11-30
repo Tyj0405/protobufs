@@ -4,6 +4,7 @@ package harbour.types.v1;
 
 import "buf/validate/validate.proto";
 import "google/protobuf/timestamp.proto";
+import "harbour/types/v1/container.proto";
 
 message ContainerYardCreate {
   string name = 1 [(buf.validate.field).string.min_len = 1];
@@ -18,6 +19,10 @@ message ContainerYard {
   int64 wharf_id = 4 [(buf.validate.field).int64.gt = 0];
   google.protobuf.Timestamp created_at = 5;
   optional google.protobuf.Timestamp deleted_at = 6;
+
+  repeated CargoContainer containers = 7;
 }
 
-message ContainerYardReadMask {}
+message ContainerYardReadMask {
+    optional ContainerReadMask containers = 1;
+}

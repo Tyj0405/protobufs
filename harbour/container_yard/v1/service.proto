@@ -24,6 +24,7 @@ service ContainerYardService {
 
 message GetContainerYardRequest {
   int64 id = 1 [(buf.validate.field).int64.gt = 0];
+  harbour.types.v1.ContainerYardReadMask read_mask = 2;
 }
 
 message GetContainerYardResponse {
