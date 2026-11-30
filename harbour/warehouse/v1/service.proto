@@ -17,6 +17,9 @@ service WarehouseService {
   rpc DeleteWarehouse(DeleteWarehouseRequest) returns (DeleteWarehouseResponse) {
     option idempotency_level = IDEMPOTENT;
   }
+  rpc UpdateWarehouseCargos(UpdateWarehouseCargosRequest) returns (UpdateWarehouseCargosResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 }
 
 message GetWarehouseRequest {
@@ -51,3 +54,13 @@ message DeleteWarehouseRequest {
 }
 
 message DeleteWarehouseResponse {}
+
+message UpdateWarehouseCargosRequest {
+  int64 warehouse_id = 1 [(buf.validate.field).int64.gt = 0];
+  repeated int64 cargo_ids = 2 [
+    (buf.validate.field).repeated.items.int64.gt = 0,
+    (buf.validate.field).repeated.unique = true
+  ];
+}
+
+message UpdateWarehouseCargosResponse {}
