@@ -14,3 +14,5 @@ message ContainerStandardizedSize {
   int32 length_ft = 3;
   int32 height_ft = 4;
 }
+
+message ContainerReadMask {}

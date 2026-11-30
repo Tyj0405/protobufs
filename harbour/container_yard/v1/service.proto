@@ -17,10 +17,14 @@ service ContainerYardService {
   rpc DeleteContainerYard(DeleteContainerYardRequest) returns (DeleteContainerYardResponse) {
     option idempotency_level = IDEMPOTENT;
   }
+  rpc UpdateContainerYardContainers(UpdateContainerYardContainersRequest) returns (UpdateContainerYardContainersResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 }
 
 message GetContainerYardRequest {
   int64 id = 1 [(buf.validate.field).int64.gt = 0];
+  harbour.types.v1.ContainerYardReadMask read_mask = 2;
 }
 
 message GetContainerYardResponse {
@@ -51,3 +55,13 @@ message DeleteContainerYardRequest {
 }
 
 message DeleteContainerYardResponse {}
+
+message UpdateContainerYardContainersRequest {
+  int64 container_yard_id = 1 [(buf.validate.field).int64.gt = 0];
+  repeated int64 container_ids = 2 [
+    (buf.validate.field).repeated.items.int64.gt = 0,
+    (buf.validate.field).repeated.unique = true
+  ];
+}
+
+message UpdateContainerYardContainersResponse {}
