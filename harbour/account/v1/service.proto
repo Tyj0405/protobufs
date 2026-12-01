@@ -5,8 +5,8 @@ package harbour.account.v1;
 import "buf/validate/validate.proto";
 import "google/protobuf/field_mask.proto";
 import "google/protobuf/timestamp.proto";
-import "harbour/types/v1/user.proto";
 import "harbour/types/v1/sort.proto";
+import "harbour/types/v1/user.proto";
 
 service AccountService {
   rpc ViewAccount(ViewAccountRequest) returns (ViewAccountResponse) {
@@ -69,7 +69,7 @@ message DeleteAccountResponse {}
 
 message AccountLoginHistorySorting {
   option (buf.validate.message).oneof = {
-    fields: ["created_at"],
+    fields: ["created_at"]
     required: true
   };
 
