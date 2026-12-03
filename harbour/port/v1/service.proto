@@ -76,7 +76,7 @@ message DeletePortRequest {
 message DeletePortResponse {}
 
 message GetPortsBoundingBoxRequest {
-  repeated int64 port_ids = 1  [
+  repeated int64 port_ids = 1 [
     (buf.validate.field).repeated.items.int64.gt = 0,
     (buf.validate.field).repeated.unique = true
   ];
