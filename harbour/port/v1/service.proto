@@ -21,6 +21,9 @@ service PortService {
   rpc DeletePort(DeletePortRequest) returns (DeletePortResponse) {
     option idempotency_level = IDEMPOTENT;
   }
+  rpc GetPortsBoundingBox(GetPortsBoundingBoxRequest) returns (GetPortsBoundingBoxResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 }
 
 message ListPortFilter {
@@ -71,3 +74,14 @@ message DeletePortRequest {
 }
 
 message DeletePortResponse {}
+
+message GetPortsBoundingBoxRequest {
+  repeated int64 port_ids = 1  [
+    (buf.validate.field).repeated.items.int64.gt = 0,
+    (buf.validate.field).repeated.unique = true
+  ];
+}
+
+message GetPortsBoundingBoxResponse {
+  optional bytes polygon = 1;
+}
