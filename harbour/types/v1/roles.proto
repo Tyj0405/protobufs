@@ -37,6 +37,12 @@ message RolePolicy {
   google.protobuf.Timestamp created_at = 4;
 }
 
+// TODO: use RolePolicy with read mask
+message BriefRolePolicy {
+  ResourcePolicy resource = 1;
+  PolicyAction action = 2;
+}
+
 message Role {
   int64 id = 1;
   string name = 2 [(buf.validate.field).string.min_len = 1];

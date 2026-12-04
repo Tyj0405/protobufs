@@ -14,6 +14,9 @@ service RoleService {
   rpc GetRole(GetRoleRequest) returns (GetRoleResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+  rpc GetSelfPolicies(GetSelfPoliciesRequest) returns (GetSelfPoliciesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
   rpc CreateRole(CreateRoleRequest) returns (CreateRoleResponse) {}
   rpc UpdateRole(UpdateRoleRequest) returns (UpdateRoleResponse) {
     option idempotency_level = IDEMPOTENT;
@@ -39,6 +42,12 @@ message GetRoleRequest {
 
 message GetRoleResponse {
   harbour.types.v1.Role info = 1;
+}
+
+message GetSelfPoliciesRequest {}
+
+message GetSelfPoliciesResponse {
+  repeated harbour.types.v1.BriefRolePolicy policies = 1;
 }
 
 message CreateRoleRequest {
